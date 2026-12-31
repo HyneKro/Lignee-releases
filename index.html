@@ -7,8 +7,8 @@
   <meta name="description" content="Téléchargez Lignée pour créer votre arbre généalogique et Plume pour écrire vos livres. Deux logiciels pour Windows, utilisables hors ligne.">
   <title>Lignée &amp; Plume — Téléchargements pour Windows</title>
   <link rel="icon" href="assets/book.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=180">
+  <script defer src="site.js?v=180"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -58,18 +58,22 @@
         <div class="app">
           <img src="assets/quill.svg" width="46" height="46" alt="">
           <h2>Plume</h2>
-          <span class="version">v1.7.0</span>
+          <span class="version">v1.8.0</span>
         </div>
         <p data-en="Write your book chapter by chapter, listen to your words and revisit earlier drafts.">Écrivez votre livre chapitre par chapitre, écoutez votre texte à voix haute et retrouvez vos anciennes versions.</p>
         <a class="preview" href="assets/plume.png" aria-label="Agrandir l’aperçu de Plume" data-label="Enlarge the Plume preview">
           <img width="1440" height="900" src="assets/plume.png" alt="Un chapitre de démonstration ouvert dans Plume" data-alt="A sample chapter open in Plume">
           <span><svg aria-hidden="true"><use href="#zoom"/></svg></span>
         </a>
-        <a class="download" href="https://github.com/HyneKro/Plume-releases/releases/download/v1.7.0/Plume-1.7.0-Windows-x64.zip" download>
+        <button type="button" class="download" aria-describedby="download-info">
           <svg aria-hidden="true"><use href="#down"/></svg><span data-en="Download Plume">Télécharger Plume</span>
-          <small>ZIP · <span class="size" data-en="299 MB">299 Mo</span></small>
-        </a>
-        <a class="extra" href="#modele"><span data-en="Add offline AI (optional)">Ajouter l’IA hors ligne (facultatif)</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <small>EXE · <span class="size" data-en="3.04 GB">3,04 Go</span></small>
+        </button>
+        <div id="download-info" hidden>
+          <progress aria-label="Plume" max="100" value="0"></progress>
+          <span role="status"></span>
+        </div>
+        <a class="extra" href="#modele"><span data-en="Offline AI included · Learn more">IA hors ligne incluse · En savoir plus</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
       </article>
     </div>
     <div class="platform">
@@ -79,9 +83,9 @@
     <section class="help wrap" id="installation" aria-labelledby="how">
       <h2 id="how" data-en="Installation guide">Guide d’installation</h2>
       <ol>
-        <li><h3 data-en="Download the ZIP">Téléchargez le ZIP</h3><p data-en="On your Windows PC, choose a download above. Find the ZIP in your Downloads folder.">Sur votre PC Windows, choisissez un logiciel ci-dessus. Retrouvez le fichier ZIP dans Téléchargements.</p></li>
-        <li><h3 data-en="Extract all files">Extrayez les fichiers</h3><p data-en="Right-click the ZIP, select “Extract All…” and open the new folder. Keep its contents together.">Faites un clic droit sur le ZIP, choisissez « Extraire tout… » et ouvrez le dossier créé. Gardez tous les fichiers ensemble.</p></li>
-        <li><h3 data-en="Open the app">Lancez le logiciel</h3><p data-en="Double-click Lignee.exe inside the Lignee folder or Plume.exe in the extracted folder.">Double-cliquez sur Lignee.exe dans le dossier Lignee ou sur Plume.exe dans le dossier extrait.</p></li>
+        <li><h3 data-en="Choose your app">Choisissez votre logiciel</h3><p data-en="Click Download above. Keep this page open until the file appears in Downloads and the transfer finishes.">Cliquez sur « Télécharger » ci-dessus. Gardez cette page ouverte jusqu’à la fin du téléchargement.</p></li>
+        <li><h3 data-en="For Plume">Pour Plume</h3><p data-en="Open Installer-Plume.exe in Downloads. Plume sets up the offline AI, creates a desktop shortcut and opens automatically.">Dans Téléchargements, ouvrez Installer-Plume.exe. Plume installe l’IA hors ligne, crée un raccourci sur le Bureau et s’ouvre automatiquement.</p></li>
+        <li><h3 data-en="For Lignée">Pour Lignée</h3><p data-en="Right-click the ZIP in Downloads and choose “Extract All…”. In the new folder, open Lignee, then double-click Lignee.exe.">Dans Téléchargements, faites un clic droit sur le ZIP et choisissez « Extraire tout… ». Dans le dossier créé, ouvrez Lignee et double-cliquez sur Lignee.exe.</p></li>
       </ol>
       <details id="import">
         <summary data-en="How do I bring over my tree or book?">Comment retrouver mon arbre ou mon livre ?</summary>
@@ -90,25 +94,15 @@
         <p><strong>Plume</strong> <span data-en="— Choose My books → Open a file to open a Plume backup, a Word document (.docx) or a text file (.txt).">— Choisissez Mes livres → Ouvrir un fichier pour ouvrir une copie Plume, un document Word (.docx) ou un fichier texte (.txt).</span></p>
       </details>
       <details id="modele">
-        <summary data-en="How do I add Plume’s optional AI?">Comment ajouter l’IA facultative de Plume ?</summary>
-        <p data-en="You can already write, edit and listen. For local chat, rephrasing and translation, download the Qwen model once from Hugging Face.">Vous pouvez déjà écrire, corriger et écouter vos textes. Pour discuter, reformuler et traduire hors ligne, téléchargez une seule fois le modèle Qwen depuis Hugging Face.</p>
-        <div class="save" hidden>
-          <p data-en="First extract the Plume ZIP. Use the button below, choose the Reformulation folder next to Plume.exe and keep the suggested name plume.gguf. Leave this page open until the download finishes.">Extrayez d’abord le ZIP de Plume. Cliquez ci-dessous, choisissez le dossier Reformulation situé à côté de Plume.exe et gardez le nom proposé, plume.gguf. Laissez cette page ouverte jusqu’à la fin du téléchargement.</p>
-          <button type="button" class="save-model"><svg aria-hidden="true"><use href="#down"/></svg><span data-en="Save plume.gguf · 2.74 GB">Enregistrer plume.gguf · 2,74 Go</span></button>
-          <div class="transfer" hidden>
-            <progress max="2740937888" value="0" aria-label="plume.gguf"></progress>
-            <output></output>
-            <button type="button" data-en="Cancel">Annuler</button>
-          </div>
-          <p role="status"></p>
-        </div>
-        <p data-en="For a manual download, use the direct link below. Rename the .gguf file to plume.gguf (just plume if Windows hides extensions), put it in the extracted Reformulation folder, then reopen Plume.">Pour un téléchargement manuel, utilisez le lien direct ci-dessous. Renommez le fichier .gguf en plume.gguf (simplement plume si Windows masque les extensions), placez-le dans le dossier Reformulation extrait, puis rouvrez Plume.</p>
-        <a class="model" href="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf?download=true"><svg aria-hidden="true"><use href="#down"/></svg><span data-en="Direct model link · 2.74 GB">Lien direct vers le modèle · 2,74 Go</span></a>
+        <summary data-en="Is the AI included with Plume?">L’IA est-elle incluse dans Plume ?</summary>
+        <p data-en="Yes. A single installer includes Plume and the Qwen model for chatting, rephrasing and translation. Allow 8 GB of free space for the download and installation. You can also copy the complete installer to another PC and install it offline.">Oui. Un seul fichier contient Plume et le modèle Qwen pour discuter, reformuler et traduire. Prévoyez 8 Go d’espace libre pour le téléchargement et l’installation. Vous pouvez aussi copier ce fichier sur un autre PC et l’installer sans connexion.</p>
+        <p data-en="Use a recent version of Edge or Chrome for the download. Your browser combines the app from GitHub and the model from Hugging Face into one verified file. Your books and conversations stay on your PC.">Utilisez une version récente d’Edge ou de Chrome pour le téléchargement. Le navigateur réunit le logiciel hébergé sur GitHub et le modèle de Hugging Face en un seul fichier vérifié. Vos livres et vos discussions restent sur votre PC.</p>
+        <p><a href="#plume" data-en="Back to Download Plume">Retour à Télécharger Plume</a></p>
       </details>
       <details id="windows-help">
         <summary data-en="What if the app won’t open?">Que faire si le logiciel ne s’ouvre pas ?</summary>
-        <p data-en="Check that you extracted the entire ZIP on a Windows x64 PC. Both apps use Microsoft Edge WebView2 Runtime. Lignée also requires .NET Framework 4.8 or later.">Vérifiez que vous avez extrait tout le ZIP sur un PC Windows x64. Les deux logiciels utilisent Microsoft Edge WebView2 Runtime. Lignée nécessite aussi .NET Framework 4.8 ou une version ultérieure.</p>
-        <p data-en="The Windows applications are unsigned. Windows may show an unknown publisher warning. If in doubt, stop and check the file with the person who shared this page.">Les applications Windows ne sont pas signées. Windows peut indiquer que l’éditeur est inconnu. En cas de doute, arrêtez-vous et vérifiez le fichier avec la personne qui vous a envoyé cette page.</p>
+        <p data-en="Use a Windows x64 PC with Microsoft Edge WebView2 Runtime and .NET Framework 4.8 or later. For Lignée, extract the whole ZIP first.">Utilisez un PC Windows x64 avec Microsoft Edge WebView2 Runtime et .NET Framework 4.8 ou une version ultérieure. Pour Lignée, extrayez d’abord tout le ZIP.</p>
+        <p data-en="Both Windows downloads are unsigned. SmartScreen may show “Windows protected your PC” and an unknown publisher. If in doubt, stop and check the file with the person who shared this page.">Ces deux logiciels ne sont pas signés pour Windows. SmartScreen peut afficher « Windows a protégé votre ordinateur » et « Éditeur inconnu ». En cas de doute, arrêtez-vous et vérifiez le fichier avec la personne qui vous a envoyé cette page.</p>
         <p><a href="https://developer.microsoft.com/microsoft-edge/webview2/#download">Microsoft Edge WebView2</a> · <a href="https://dotnet.microsoft.com/download/dotnet-framework/net48">.NET Framework 4.8</a></p>
       </details>
       <details id="updates">

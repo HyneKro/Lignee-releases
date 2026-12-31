@@ -12,13 +12,13 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .icons{position:absolute;width:0;height:0}
 .wrap{width:min(1112px,91%);margin-inline:auto}
 header{background:#fffefb;border-bottom:1px solid var(--line)}
-.top,.brand,nav,nav a,.languages,.app,.download,.extra,.platform,footer,form,.model{display:flex;align-items:center}
+.top,.brand,nav,nav a,.languages,.app,.download,.extra,.platform,footer,form{display:flex;align-items:center}
 .top{justify-content:space-between;height:78px;width:min(1240px,91%)}
 .brand{font:600 25px/1 var(--serif);letter-spacing:-.055em;gap:12px}
 .brand i{color:#aa6e39;font-weight:400}
 nav{gap:28px;font-size:14px;font-weight:550}
-nav a,.model{gap:9px}
-nav a:hover,.extra:hover,.model:hover{text-decoration:underline;text-underline-offset:4px}
+nav a{gap:9px}
+nav a:hover,.extra:hover{text-decoration:underline;text-underline-offset:4px}
 .languages{font-size:13px;font-weight:650;gap:3px;border:1px solid #dfe4dc;background:#f6f7f1;border-radius:12px;padding:3px}
 .languages button{padding:6px 12px;border-radius:9px;min-height:32px}
 .languages button[aria-pressed=true]{color:white;background:#29563f}
@@ -65,14 +65,10 @@ details[open]{padding-bottom:20px}
 details[open] summary{padding-bottom:5px}
 details p{max-width:90ch;padding:0 4px}
 details a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.model{width:fit-content;font-weight:600;margin:16px 4px 0}
-.save-model,.transfer:not([hidden]){display:flex;align-items:center;gap:10px;margin:15px 4px}
-.save-model{background:#116761;border-radius:10px;color:white;font-size:15px;padding:12px 16px;font-weight:600}
-.save-model:hover{background:#0b4d48}
-.save-model:disabled{opacity:.6;cursor:default}
-.transfer progress{width:min(360px,50%);accent-color:#116761}
-.transfer button{text-decoration:underline;text-underline-offset:3px}
-.save [role=status]{font-weight:600;color:var(--ink)}
+#download-info{margin:12px 0 0;color:var(--dark);font-size:15px}
+#download-info progress{display:block;width:100%;margin-bottom:5px;accent-color:var(--accent);height:12px}
+#download-info progress[hidden]{display:none}
+.download:disabled{cursor:progress;background:var(--dark)}
 summary{text-wrap:balance}
 footer{justify-content:space-between;gap:20px;padding:24px 0 34px;border-top:1px solid var(--line);color:#51625b;font-size:12px}
 footer span:first-child{font:600 18px var(--serif);letter-spacing:-.035em;white-space:nowrap}

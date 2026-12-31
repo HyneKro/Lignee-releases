@@ -4,6 +4,11 @@
 !/index.html
 !/site.css
 !/site.js
+!/stream.js
+!/download.js
+!/pack.js
+!/plume/
+!/plume/*.bin
 !/assets/
 !/assets/book.svg
 !/assets/tree.svg
