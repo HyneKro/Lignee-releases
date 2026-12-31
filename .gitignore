@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/site.css
+!/site.js
+!/assets/
+!/assets/book.svg
+!/assets/tree.svg
+!/assets/quill.svg
+!/assets/campagne.svg
+!/assets/plume.png
+!/assets/lignee.png
+!/assets/Inter.woff2
+!/assets/Lora.woff2
+!/assets/Inter.txt
+!/assets/Lora.txt
