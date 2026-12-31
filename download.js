@@ -1,5 +1,5 @@
 'use strict';
-importScripts('./pack.js','./stream.js');
+importScripts('./pack.js?v=181','./stream.js');
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{

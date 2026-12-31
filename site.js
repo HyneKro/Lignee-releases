@@ -4,7 +4,7 @@ const one = selector => document.querySelector(selector);
 const card = one('#lignee');
 const zip = one('#lignee .download');
 const dialog = one('dialog');
-const sizes = new Map([[card,12738825], [one('#plume'),3040409685]]);
+const sizes = new Map([[card,12757839], [one('#plume'),3040414498]]);
 const frTitle = document.title;
 
 function updateSizes() {
@@ -158,9 +158,22 @@ installer.onclick=async()=>{
     const id=task;
     watch();
     const sw=navigator.serviceWorker;
-    await sw.register('./download.js',{updateViaCache:'none'});
+    const worker=new URL('./download.js?v=181',location.href).href;
+    await sw.register(worker,{updateViaCache:'none'});
     await sw.ready;
-    if(!sw.controller)await new Promise(resolve=>sw.addEventListener('controllerchange',resolve,{once:true}));
+    // A previous visit may have left an older worker in control of the page.
+    if(sw.controller?.scriptURL!==worker)await new Promise((resolve,reject)=>{
+      function finish(error){
+        clearTimeout(timeout);
+        sw.removeEventListener('controllerchange',check);
+        if(error)reject(error);
+        else resolve();
+      }
+      function check(){if(sw.controller?.scriptURL===worker)finish();}
+      const timeout=setTimeout(()=>finish(new Error('Installer unavailable')),30000);
+      sw.addEventListener('controllerchange',check);
+      check();
+    });
     if(task!==id)return;
     const frame=document.createElement('iframe');
     frame.hidden=true;

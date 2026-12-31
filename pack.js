@@ -1,11 +1,11 @@
 const pack = {
-  "version": "1.8.0",
-  "bytes": 3040409685,
-  "sha256": "3a69840832975ee89ad32b83e41bdfd7b31847e338e0134a44c1686295d4e699",
+  "version": "1.8.1",
+  "bytes": 3040414498,
+  "sha256": "3979c433d1359188649fe1e262634df6e0b8e1ca66129b63a1029cef60375325",
   "parts": [
     [
       32768,
-      "5190b4d039c569953cb582fbd26e81edd160b0f8609a36f58c3907fbf9057def"
+      "e50d920cca224245c8e932a650e20e9917aa999e1aac8780df9a590abf982ae2"
     ],
     [
       16777216,
@@ -80,8 +80,8 @@ const pack = {
       "54085a0a6b6b851643f85d3424db8f330b824eac8ade26cfca3aaad1ffd591dd"
     ],
     [
-      368111,
-      "d148ced1fc884e935dc51ccd333f7c4c142d0b83e776a19669ce00f22be4ff41"
+      372924,
+      "eaab80a49aad18f5466d6a0d0d4298e9fc7182022b77c512d10f005f7daeae96"
     ]
   ],
   "block": 16777216,
