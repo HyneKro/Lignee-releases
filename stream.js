@@ -1,6 +1,6 @@
 'use strict';
 // Backpressure limits memory use. Only validated blocks reach the browser's
-// download manager. The final file is byte-for-byte the offline installer.
+// download manager. The final file is byte-for-byte the portable ZIP.
 function installation(pack,tell){
   const abort=new AbortController();
   const options={credentials:'omit',referrerPolicy:'no-referrer'};
@@ -11,12 +11,15 @@ function installation(pack,tell){
     if(Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('')!==expected)throw Error('Unexpected contents');
     return data;
   }
-  async function* blocks(){
-    for(const [length,hash] of pack.parts){
+  async function* chunks(list){
+    for(const [length,hash] of list){
       const res=await fetch('./plume/'+hash+'.bin',{...options,signal:abort.signal,redirect:'error'});
       if(!res.ok)throw Error('Application unavailable');
       yield await check(new Uint8Array(await res.arrayBuffer()),length,hash);
     }
+  }
+  async function* blocks(){
+    yield* chunks(pack.parts);
     let offset=0, failures=0;
     while(offset<pack.modelBytes){
       let reader;
@@ -46,6 +49,8 @@ function installation(pack,tell){
         await new Promise(resolve=>setTimeout(resolve,750*failures));
       }finally{if(reader)await reader.cancel().catch(()=>{});}
     }
+    // A ZIP ends with its central directory, even when the last file is large.
+    yield* chunks(pack.tail);
   }
   const iterator=blocks();
   let timer;
@@ -56,7 +61,7 @@ function installation(pack,tell){
         const {value,done}=await iterator.next();
         if(abort.signal.aborted)throw Error('Cancelled');
         if(done){
-          if(received!==pack.bytes)throw Error('Incomplete setup');
+          if(received!==pack.bytes)throw Error('Incomplete ZIP');
           controller.close();
           tell('done',received);
         }else{

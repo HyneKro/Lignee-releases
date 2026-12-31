@@ -4,7 +4,7 @@ const one = selector => document.querySelector(selector);
 const card = one('#lignee');
 const zip = one('#lignee .download');
 const dialog = one('dialog');
-const sizes = new Map([[card,12757839], [one('#plume'),3040414498]]);
+const sizes = new Map([[card,12757839], [one('#plume'),3040401284]]);
 const frTitle = document.title;
 
 function updateSizes() {
@@ -105,7 +105,7 @@ async function latestLignee() {
 if (location.protocol === 'https:') latestLignee().catch(() => {});
 
 
-const installer = one('#plume .download');
+const plumeButton = one('#plume .download');
 const info = one('#download-info');
 const progress = info.querySelector('progress');
 const note = info.querySelector('span');
@@ -118,7 +118,7 @@ function message(fr,en){
 }
 function end(){
   clearTimeout(timer);
-  installer.disabled=false;
+  plumeButton.disabled=false;
   progress.hidden=true;
   task='';
 }
@@ -138,8 +138,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   if(status==='cancel'){end();info.hidden=true;return;}
   if(status==='done'){
     end();
-    message('Plume est prêt. Dès que votre navigateur a terminé, ouvrez Installer-Plume.exe.',
-      'Transfer complete. Once your browser finishes the download, open Installer-Plume.exe.');
+    message('À la fin du téléchargement, faites un clic droit sur le fichier ZIP et choisissez « Extraire tout… ». Ouvrez ensuite Plume.exe dans le dossier Plume.',
+      'Once the download finishes, right-click the ZIP and choose “Extract All…”. Then open Plume.exe in the Plume folder.');
     return;
   }
   watch();
@@ -147,18 +147,18 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   message('Téléchargement en cours · '+progress.value+' % — Gardez cette page ouverte.',
           'Downloading · '+progress.value+'% — Keep this page open.');
 });
-installer.onclick=async()=>{
+plumeButton.onclick=async()=>{
   if(task)return;
   progress.value=0;
   progress.hidden=false;
-  installer.disabled=true;
+  plumeButton.disabled=true;
   message('Préparation de Plume avec son IA…','Preparing Plume with built-in AI…');
   try{
     task=crypto.randomUUID();
     const id=task;
     watch();
     const sw=navigator.serviceWorker;
-    const worker=new URL('./download.js?v=181',location.href).href;
+    const worker=new URL('./download.js?v=182',location.href).href;
     await sw.register(worker,{updateViaCache:'none'});
     await sw.ready;
     // A previous visit may have left an older worker in control of the page.
@@ -170,15 +170,15 @@ installer.onclick=async()=>{
         else resolve();
       }
       function check(){if(sw.controller?.scriptURL===worker)finish();}
-      const timeout=setTimeout(()=>finish(new Error('Installer unavailable')),30000);
+      const timeout=setTimeout(()=>finish(new Error('ZIP unavailable')),30000);
       sw.addEventListener('controllerchange',check);
       check();
     });
     if(task!==id)return;
     const frame=document.createElement('iframe');
     frame.hidden=true;
-    frame.title='Installer-Plume.exe';
-    frame.src='./Installer-Plume.exe?transfer='+id;
+    frame.title='Plume.zip';
+    frame.src='./Plume.zip?transfer='+id;
     document.body.append(frame);
   }catch{failed();}
 };
