@@ -4,7 +4,7 @@ const one = selector => document.querySelector(selector);
 const card = one('#lignee');
 const zip = one('#lignee .download');
 const dialog = one('dialog');
-const sizes = new Map([[card,12766903], [one('#plume'),3040403724]]);
+const sizes = new Map([[card,16853681], [one('#plume'),3040403724]]);
 const frTitle = document.title;
 
 function updateSizes() {
