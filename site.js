@@ -4,7 +4,7 @@ const one = selector => document.querySelector(selector);
 const card = one('#lignee');
 const zip = one('#lignee .download');
 const dialog = one('dialog');
-const sizes = new Map([[card,16853681], [one('#plume'),3040403724]]);
+const sizes = new Map([[card,16853681], [one('#plume'),3196894846]]);
 const frTitle = document.title;
 
 function updateSizes() {
@@ -158,7 +158,7 @@ plumeButton.onclick=async()=>{
     const id=task;
     watch();
     const sw=navigator.serviceWorker;
-    const worker=new URL('./download.js?v=190',location.href).href;
+    const worker=new URL('./download.js?v=200',location.href).href;
     await sw.register(worker,{updateViaCache:'none'});
     await sw.ready;
     // A previous visit may have left an older worker in control of the page.
